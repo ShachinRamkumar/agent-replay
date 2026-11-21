@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+*.areplay
+*.areplay-wal
+*.areplay-shm
+.DS_Store
+.env
+.env.*
+*.html
+!docs/demo/*.html
