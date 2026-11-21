@@ -154,15 +154,6 @@ pub fn demo_trajectories() -> DemoPair {
     recover.is_error = true;
     recover.error_message =
         Some("HTTP 429 Too Many Requests. Recovered after Retry-After: 1.".into());
-    let recovered = exchange(
-        recover.step_index,
-        "/v1/contracts/checkout-rounding",
-        "https://payments-check.example",
-        json!({"fixture": "discounted-line-item"}),
-        200,
-        185,
-        json!({"currency": "USD", "rounding_mode": "half_up", "round_at": "unit_price", "minor_unit": 2}),
-    );
     let recovery_exchange = anthropic(&mut recover);
 
     let baseline_tests = format!("{TEST_BEFORE}{ROUNDING_TEST}");
@@ -208,13 +199,7 @@ pub fn demo_trajectories() -> DemoPair {
             ..run(FORK_ID, 8_690, 0)
         },
         steps: vec![plan, patch, recover, passed],
-        exchanges: vec![
-            plan_exchange,
-            patch_exchange,
-            limited,
-            recovered,
-            recovery_exchange,
-        ],
+        exchanges: vec![plan_exchange, patch_exchange, recovery_exchange],
         snapshots: vec![initial, provisional, fork_final],
         final_workspace_diffs: file_diffs(BILLING_BEFORE, TEST_BEFORE, BILLING_FORK, &fork_tests),
     };

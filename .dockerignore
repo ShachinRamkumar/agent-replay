@@ -1,0 +1,7 @@
+target/
+.git/
+*.areplay
+*.areplay-wal
+*.areplay-shm
+demo-output/
+.DS_Store

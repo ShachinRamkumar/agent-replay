@@ -218,9 +218,9 @@ fn html_embeds_run_and_synchronized_comparison_data() {
     }
     let run = report_data(&html);
     assert_eq!(run["steps"].as_array().unwrap().len(), 4);
-    assert_eq!(run["exchanges"]["3"].as_array().unwrap().len(), 3);
-    assert_eq!(run["exchanges"]["3"][0]["response_status"], 429);
-    assert!(run["exchanges"]["3"][2]["sse_chunks"][0]["offset_ms"].is_u64());
+    assert_eq!(run["exchanges"]["3"].as_array().unwrap().len(), 1);
+    assert_eq!(run["exchanges"]["3"][0]["response_status"], 200);
+    assert!(run["exchanges"]["3"][0]["sse_chunks"][0]["offset_ms"].is_u64());
 
     let html = render_diff_html(&demo.baseline, &demo.forked, &demo.diff).unwrap();
     assert_standalone(&html);

@@ -566,9 +566,12 @@ fn encode_headers(headers: &BTreeMap<String, String>) -> Result<String> {
             ![
                 "authorization",
                 "x-api-key",
+                "api-key",
                 "cookie",
                 "set-cookie",
                 "proxy-authorization",
+                "x-auth-token",
+                "x-goog-api-key",
             ]
             .iter()
             .any(|private| name.eq_ignore_ascii_case(private))
