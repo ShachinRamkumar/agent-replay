@@ -8,41 +8,71 @@
   <style><!-- INLINE --></style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="frame masthead-inner">
-      <div class="wordmark"><span class="mark" aria-hidden="true"></span>agent-replay</div>
-      <button class="control" id="theme-toggle" type="button">Switch theme</button>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="wordmark"><span class="mark" aria-hidden="true"></span>agent-replay</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <h1 id="page-title" class="topbar-title"></h1>
+      <div id="run-details" class="topbar-runs"></div>
+    </div>
+    <div class="topbar-right">
+      <nav class="tabs" role="tablist" aria-label="View mode">
+        <button class="tab" id="tab-inspector" type="button" role="tab" aria-selected="true" aria-controls="panel-inspector">Step inspector</button>
+        <button class="tab" id="tab-files" type="button" role="tab" aria-selected="false" aria-controls="panel-files">Workspace file diffs <span id="files-count" class="tab-count">0</span></button>
+      </nav>
+      <button class="control" id="theme-toggle" type="button">Light</button>
     </div>
   </header>
-  <main class="frame">
-    <section id="summary" class="summary" aria-labelledby="page-title">
-      <h1 id="page-title"></h1>
-      <div id="run-details"></div>
-      <div id="metrics" class="metrics"></div>
-    </section>
-    <section class="workbench" aria-label="Trajectory workspace">
-      <section class="navigator" aria-labelledby="steps-title">
-        <header class="section-heading">
+
+  <section id="summary" class="telemetry-bar" aria-label="Run summary">
+    <div id="metrics" class="metrics"></div>
+    <div id="divergence-slot"></div>
+  </section>
+
+  <main class="shell">
+    <aside class="rail" aria-labelledby="steps-title">
+      <header class="rail-header">
+        <div class="rail-title-wrap">
           <h2 id="steps-title">Timing waterfall</h2>
-          <div class="navigation-controls">
-            <button class="control" id="step-prev" type="button" aria-label="Previous step">↑</button>
-            <button class="control" id="step-next" type="button" aria-label="Next step">↓</button>
+          <span id="position" class="mono muted"></span>
+        </div>
+        <div class="navigation-controls">
+          <button class="control" id="step-prev" type="button" aria-label="Previous step">↑</button>
+          <button class="control" id="step-next" type="button" aria-label="Next step">↓</button>
+        </div>
+      </header>
+      <div id="command-bar"></div>
+      <div id="timeline" class="rail-list"></div>
+      <footer class="rail-footer">
+        <span><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></span>
+        <span><kbd>1</kbd> inspector · <kbd>2</kbd> diffs</span>
+      </footer>
+    </aside>
+
+    <section class="stage" aria-label="Inspection stage">
+      <section id="panel-inspector" class="stage-panel" role="tabpanel" aria-labelledby="tab-inspector">
+        <header class="stage-header">
+          <div class="stage-header-left">
+            <span id="selected-index" class="stage-step-id mono" aria-live="polite"></span>
+            <span id="selected-reason" class="stage-reason"></span>
           </div>
         </header>
-        <div id="timeline"></div>
-        <div class="navigator-footer"><span id="position"></span><span><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> to move</span></div>
-      </section>
-      <section class="inspector" aria-labelledby="inspector-title">
-        <header class="section-heading"><h2 id="inspector-title">Step inspector</h2><span id="selected-index" class="mono muted" aria-live="polite"></span></header>
         <div id="inspector"></div>
       </section>
+
+      <section id="panel-files" class="stage-panel" role="tabpanel" aria-labelledby="tab-files" hidden>
+        <header class="stage-header">
+          <div class="stage-header-left">
+            <span class="stage-step-id">Workspace file diffs</span>
+          </div>
+        </header>
+        <div id="workspace-files"></div>
+      </section>
+
+      <noscript><p class="empty">Enable JavaScript to inspect the recorded trajectory.</p></noscript>
     </section>
-    <section class="workspace" aria-labelledby="workspace-title">
-      <header class="section-heading"><h2 id="workspace-title">Workspace file diffs</h2></header>
-      <div id="workspace-files"></div>
-    </section>
-    <noscript><p>Enable JavaScript to inspect the recorded trajectory.</p></noscript>
   </main>
+
   <script id="report-data" type="application/json"><!-- INLINE --></script>
   <script><!-- INLINE --></script>
 </body>

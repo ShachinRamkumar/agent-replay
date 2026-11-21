@@ -7,68 +7,66 @@
   <title>Run comparison · agent-replay</title>
   <style>:root {
   color-scheme: dark;
-  --bg: #09090b;
-  --surface: #0e0e11;
-  --surface-elevated: #141418;
-  --inset: #060608;
-  --hover: #18181d;
-  --active: rgba(255, 255, 255, 0.06);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.15);
-  --text: #f4f4f5;
+  --bg: #000000;
+  --inset: #050506;
+  --hover: #0a0a0c;
+  --active: #0e0e12;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-soft: rgba(255, 255, 255, 0.055);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f5f7;
   --soft: #a1a1aa;
-  --muted: #71717a;
-  --accent: #f4f4f5;
+  --muted: #63636e;
+  --accent: #ffffff;
   --accent-bg: rgba(255, 255, 255, 0.07);
-  --accent-border: rgba(255, 255, 255, 0.16);
+  --accent-border: rgba(255, 255, 255, 0.18);
   --green: #4ade80;
-  --green-bg: rgba(34, 197, 94, 0.1);
+  --green-bg: rgba(34, 197, 94, 0.09);
   --green-border: rgba(74, 222, 128, 0.22);
   --red: #f87171;
-  --red-bg: rgba(239, 68, 68, 0.1);
+  --red-bg: rgba(239, 68, 68, 0.09);
   --red-border: rgba(248, 113, 113, 0.22);
   --amber: #fbbf24;
-  --amber-bg: rgba(245, 158, 11, 0.1);
-  --amber-border: rgba(251, 191, 36, 0.25);
+  --amber-bg: rgba(245, 158, 11, 0.08);
+  --amber-border: rgba(251, 191, 36, 0.26);
   --llm: #e4e4e7;
   --http: #60a5fa;
   --shell: #a78bfa;
-  --snapshot: #71717a;
+  --snapshot: #52525b;
   --hunk: #93c5fd;
-  --hunk-bg: rgba(59, 130, 246, 0.09);
+  --hunk-bg: rgba(59, 130, 246, 0.08);
   --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
-  font: 13.5px/1.55 var(--sans);
+  font: 13px/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-elevated: #f4f4f5;
-  --inset: #f4f4f5;
-  --hover: #f4f4f5;
-  --active: rgba(9, 9, 11, 0.05);
-  --line: rgba(9, 9, 11, 0.09);
-  --line-strong: rgba(9, 9, 11, 0.18);
+  --bg: #ffffff;
+  --inset: #fafafa;
+  --hover: #f6f6f8;
+  --active: #f0f0f3;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-soft: rgba(0, 0, 0, 0.06);
+  --line-strong: rgba(0, 0, 0, 0.18);
   --text: #09090b;
   --soft: #3f3f46;
   --muted: #71717a;
   --accent: #09090b;
-  --accent-bg: rgba(9, 9, 11, 0.06);
-  --accent-border: rgba(9, 9, 11, 0.16);
+  --accent-bg: rgba(0, 0, 0, 0.05);
+  --accent-border: rgba(0, 0, 0, 0.18);
   --green: #15803d;
-  --green-bg: rgba(22, 163, 74, 0.09);
+  --green-bg: rgba(22, 163, 74, 0.08);
   --green-border: rgba(22, 163, 74, 0.22);
   --red: #b91c1c;
-  --red-bg: rgba(220, 38, 38, 0.08);
+  --red-bg: rgba(220, 38, 38, 0.07);
   --red-border: rgba(220, 38, 38, 0.2);
   --amber: #b45309;
-  --amber-bg: rgba(217, 119, 6, 0.09);
+  --amber-bg: rgba(217, 119, 6, 0.08);
   --amber-border: rgba(217, 119, 6, 0.24);
-  --llm: #18181b;
+  --llm: #09090b;
   --http: #2563eb;
   --shell: #7c3aed;
   --snapshot: #71717a;
@@ -76,161 +74,133 @@
   --hunk-bg: rgba(37, 99, 235, 0.07);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+html, body { margin: 0; color: var(--text); background: var(--bg); }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+button, summary { cursor: pointer; }
+button { font: inherit; color: inherit; }
+button:disabled { cursor: default; opacity: 0.28; }
+button:focus-visible, summary:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; z-index: 2; }
+code, pre, .mono, kbd { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+[hidden] { display: none !important; }
 
-html, body {
-  margin: 0;
-  color: var(--text);
-  background: var(--bg);
-}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.16); }
 
-::selection {
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--text);
-}
-
-:root[data-theme="light"] ::selection {
-  background: rgba(9, 9, 11, 0.12);
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--line-strong);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
-}
-
-button, summary {
-  cursor: pointer;
-}
-
-button {
-  font: inherit;
-}
-
-button:disabled {
-  cursor: default;
-  opacity: 0.35;
-}
-
-button:focus-visible, summary:focus-visible {
-  outline: 1.5px solid var(--text);
-  outline-offset: 2px;
-  z-index: 1;
-}
-
-h1, h2, h3, h4, p, dl, dd {
-  margin: 0;
-}
-
-h1 {
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-h2 {
-  font-size: 0.84rem;
-  font-weight: 560;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-
-h3 {
-  font-size: 0.92rem;
-  font-weight: 580;
-  letter-spacing: -0.015em;
-  overflow-wrap: anywhere;
-}
-
-h4 {
-  font-size: 0.72rem;
-  font-weight: 560;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-
-code, pre, .mono, kbd {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.frame {
-  width: min(100% - 40px, 1360px);
-  margin-inline: auto;
-}
-
-/* Sticky obsidian header */
-.masthead {
+/* 1. Sticky 44px Pure-Black Topbar */
+.topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(9, 9, 11, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  z-index: 30;
+  min-height: 44px;
+  padding: 6px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
 
-:root[data-theme="light"] .masthead {
-  background: rgba(250, 250, 250, 0.86);
+:root[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.9);
 }
 
-.masthead-inner {
-  min-height: 48px;
+.topbar-left, .topbar-right, .topbar-runs {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .wordmark {
-  display: flex;
-  gap: 9px;
+  display: inline-flex;
   align-items: center;
-  font: 580 0.86rem/1 var(--mono);
+  gap: 7px;
+  font: 600 0.8rem/1 var(--mono);
   letter-spacing: -0.02em;
   color: var(--text);
 }
 
 .mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
   background: var(--text);
-  box-shadow: 0 0 0 3px var(--active);
 }
+
+.sep {
+  color: var(--muted);
+  font-family: var(--mono);
+  opacity: 0.5;
+}
+
+.topbar-title {
+  font-size: 0.82rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.run-id {
+  font-size: 0.74rem;
+  color: var(--soft);
+}
+
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--inset);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 520;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.tab:hover { color: var(--soft); }
+.tab[aria-selected="true"] {
+  background: var(--active);
+  color: var(--text);
+}
+
+.tab-count {
+  font: 500 0.68rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.tab[aria-selected="true"] .tab-count { color: var(--soft); }
 
 .control {
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+  border-radius: 5px;
+  background: transparent;
   color: var(--soft);
-  padding: 4px 10px;
-  font-size: 0.78rem;
+  padding: 3px 8px;
+  font-size: 0.74rem;
   font-weight: 500;
-  line-height: 1.4;
-  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  line-height: 1.35;
+  transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
 }
 
 .control:hover:enabled {
@@ -239,480 +209,329 @@ code, pre, .mono, kbd {
   color: var(--text);
 }
 
-/* Summary / Header block */
-.summary {
-  padding: 26px 0 20px;
-}
-
-.summary > h1 {
-  margin-bottom: 10px;
-}
-
-.run-context, .command {
+/* 2. Ultra-Slim Single-Row Telemetry Strip (Zero Cards) */
+.telemetry-bar {
   display: flex;
-  align-items: center;
-  gap: 6px 10px;
+  align-items: stretch;
+  justify-content: space-between;
   flex-wrap: wrap;
-  font-size: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 
-.run-context {
-  margin-block: 4px;
-  color: var(--muted);
-}
-
-.run-context code {
-  color: var(--soft);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 6px;
-  font-size: 0.75rem;
-  overflow-wrap: anywhere;
-}
-
-.command {
-  margin-top: 10px;
-  padding: 7px 11px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--inset);
-  color: var(--soft);
-  width: fit-content;
-  max-width: 100%;
-}
-
-.command code {
-  font-size: 0.76rem;
-  overflow-wrap: anywhere;
-}
-
-.command .prompt {
-  color: var(--muted);
-  user-select: none;
-  font-family: var(--mono);
-}
-
-/* Bento metric cards */
 .metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 10px;
-  margin-top: 18px;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
 }
 
 .metric {
-  display: grid;
-  align-content: start;
-  gap: 5px;
-  padding: 13px 15px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 18px;
+  border-inline-end: 1px solid var(--line-soft);
 }
 
 .metric dt {
   color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 550;
+  font-size: 0.68rem;
+  font-weight: 560;
   text-transform: uppercase;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .metric dd {
-  display: flex;
-  gap: 7px;
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  font-size: 1.25rem;
+  gap: 6px;
+  font-size: 0.86rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
 .metric dd.metric-detail {
+  font: 400 0.72rem/1 var(--mono);
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0;
 }
 
 .exit-pair {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
+  gap: 5px;
   color: var(--muted);
+  font-size: 0.78rem;
 }
 
-/* Precision pill badges */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 7px;
-  color: var(--soft);
-  background: var(--surface-elevated);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 500 0.71rem/1.55 var(--mono);
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  white-space: nowrap;
-}
+#divergence-slot:empty { display: none; }
 
-.badge.ok {
-  color: var(--green);
-  background: var(--green-bg);
-  border-color: var(--green-border);
-}
-
-.badge.error {
-  color: var(--red);
-  background: var(--red-bg);
-  border-color: var(--red-border);
-}
-
-.badge.fault, .badge.first {
-  color: var(--amber);
-  background: var(--amber-bg);
-  border-color: var(--amber-border);
-}
-
-.badge.fork {
-  color: var(--text);
-  background: var(--accent-bg);
-  border-color: var(--accent-border);
-}
-
-/* Minimal divergence callout */
 .divergence {
   display: flex;
-  align-items: baseline;
-  gap: 6px 12px;
-  flex-wrap: wrap;
-  border: 1px solid var(--amber-border);
-  border-inline-start: 2.5px solid var(--amber);
-  border-radius: 7px;
-  background: var(--amber-bg);
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-size: 0.76rem;
   color: var(--soft);
-  padding: 8px 12px;
-  margin-top: 14px;
-  font-size: 0.8rem;
+  border-inline-start: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--amber-bg), transparent);
 }
 
 .divergence strong {
   color: var(--amber);
-  font-weight: 580;
+  font-weight: 560;
+  white-space: nowrap;
 }
 
-/* Main workbench container */
-.workbench {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: start;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  overflow: hidden;
+.divergence-reason {
+  color: var(--muted);
 }
 
-.workbench.comparison {
-  grid-template-columns: minmax(0, 1fr);
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: 0 0 auto;
 }
 
-.section-heading {
-  min-height: 44px;
-  padding: 8px 16px;
-  display: flex;
-  justify-content: space-between;
+.dot.amber { background: var(--amber); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: var(--surface);
+  padding: 0 6px;
+  color: var(--soft);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 500 0.68rem/1.6 var(--mono);
+  white-space: nowrap;
+}
+
+.badge.ok { color: var(--green); background: var(--green-bg); border-color: var(--green-border); }
+.badge.error { color: var(--red); background: var(--red-bg); border-color: var(--red-border); }
+.badge.fault, .badge.first { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-border); }
+.badge.fork { color: var(--text); background: var(--accent-bg); border-color: var(--accent-border); }
+
+/* 3. True IDE Split-Pane Shell (Left Step Rail + Right Stage) */
+.shell {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  border-inline-end: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.rail-header {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   border-bottom: 1px solid var(--line);
 }
 
-.navigation-controls {
+.rail-title-wrap {
   display: flex;
-  gap: 4px;
+  align-items: baseline;
+  gap: 8px;
 }
 
-.navigation-controls button {
-  min-width: 28px;
-  padding: 3px 8px;
-}
-
-.inspector {
-  border-inline-start: 1px solid var(--line);
-  min-width: 0;
-}
-
-.comparison .inspector {
-  border-inline-start: 0;
-  border-top: 1px solid var(--line);
-}
-
-.navigator {
-  min-width: 0;
-}
-
-.navigator-footer {
-  min-height: 36px;
+.rail-header h2 {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
   color: var(--muted);
-  padding: 6px 16px;
+}
+
+#position { font-size: 0.7rem; }
+
+.navigation-controls { display: flex; gap: 3px; }
+.navigation-controls button { min-width: 24px; padding: 1px 6px; }
+
+.command-strip {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--inset);
+  color: var(--muted);
+  font-size: 0.71rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.command-strip code { color: var(--soft); }
+.command-strip .prompt { color: var(--muted); user-select: none; font-family: var(--mono); }
+
+.rail-list {
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.rail-row {
+  width: 100%;
+  text-align: start;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-inline-start: 2px solid transparent;
+  background: transparent;
+  padding: 10px 14px;
+  display: grid;
+  gap: 4px;
+  transition: background 0.08s ease, border-color 0.08s ease;
+}
+
+.rail-row:hover { background: var(--hover); }
+.rail-row[aria-pressed="true"] {
+  background: var(--active);
+  border-inline-start-color: var(--text);
+}
+.rail-row.first { border-inline-start-color: rgba(251, 191, 36, 0.5); }
+.rail-row.first[aria-pressed="true"] { border-inline-start-color: var(--amber); }
+
+.rail-row-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.step-num {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.rail-row-title {
+  font-size: 0.8rem;
+  font-weight: 530;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-row-time {
+  font-size: 0.7rem;
+  color: var(--soft);
+}
+
+.rail-same {
+  font: 400 0.68rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.rail-row-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.74rem;
-  gap: 12px;
-  background: var(--inset);
+  gap: 6px;
+  padding-inline-start: 22px;
+  font-size: 0.69rem;
+  overflow: hidden;
+}
+
+.rail-row-meta > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mini waterfall track inside single-run rail */
+.mini-track {
+  margin-top: 3px;
+  margin-inline-start: 22px;
+  height: 4px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+:root[data-theme="light"] .mini-track {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.mini-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--start);
+  width: var(--width);
+  background: var(--snapshot);
+  border-radius: 999px;
+}
+.mini-bar.llm_call { background: var(--llm); }
+.mini-bar.tool_http_call { background: var(--http); }
+.mini-bar.shell_command { background: var(--shell); }
+.mini-bar.error { background: var(--red); }
+.mini-bar.fault { background: var(--amber); }
+
+.rail-footer {
+  padding: 8px 14px;
   border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--muted);
 }
 
 kbd {
   display: inline-block;
   border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--soft);
-  padding: 0 5px;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  line-height: 1.5;
-  box-shadow: inset 0 -1px 0 var(--line);
-}
-
-/* Waterfall timeline */
-#timeline {
-  overflow-x: auto;
-}
-
-.waterfall {
-  min-width: 420px;
-}
-
-.axis, .waterfall-row {
-  display: grid;
-  grid-template-columns: minmax(150px, 44%) minmax(140px, 1fr) 68px;
-  gap: 12px;
-  align-items: center;
-  padding-inline: 16px;
-}
-
-.axis {
-  padding-block: 8px 6px;
-  color: var(--muted);
-  font: 500 0.68rem var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid var(--line);
   background: var(--inset);
-}
-
-.axis-labels {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-}
-
-.axis-labels > :last-child {
-  text-align: right;
-}
-
-.waterfall-row {
-  width: 100%;
-  min-height: 48px;
-  text-align: start;
-  border: 0;
-  border-block-end: 1px solid var(--line);
-  border-inline-start: 2px solid transparent;
-  color: var(--text);
-  background: transparent;
-  transition: background 0.12s ease, border-color 0.12s ease;
-}
-
-.waterfall-row:last-child {
-  border-block-end: 0;
-}
-
-.waterfall-row:hover, .compare-row:hover {
-  background: var(--hover);
-}
-
-.waterfall-row[aria-pressed="true"] {
-  background: var(--active);
-  border-inline-start-color: var(--text);
-}
-
-.step-label {
-  display: flex;
-  gap: 9px;
-  align-items: baseline;
-  min-width: 0;
-}
-
-.step-number {
-  color: var(--muted);
-  font: 500 0.73rem var(--mono);
-}
-
-.step-copy {
-  min-width: 0;
-}
-
-.step-copy strong {
-  display: block;
-  overflow-wrap: anywhere;
-  font-size: 0.82rem;
-  font-weight: 560;
-  color: var(--text);
-}
-
-.step-copy small {
-  color: var(--muted);
-  font-size: 0.71rem;
-}
-
-.step-copy small.fault {
-  color: var(--amber);
-}
-
-.step-copy small.error {
-  color: var(--red);
-}
-
-.track {
-  height: 26px;
-  position: relative;
-  min-width: 0;
-  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 25%);
-  border-right: 1px solid var(--line);
-}
-
-.bar {
-  position: absolute;
-  top: 7px;
-  height: 12px;
-  left: var(--start);
-  width: var(--width);
-  min-width: 3px;
-  max-width: calc(100% - var(--start));
-  background: var(--snapshot);
+  color: var(--soft);
+  padding: 0 4px;
   border-radius: 3px;
+  font-size: 0.66rem;
+  line-height: 1.45;
 }
 
-.bar.llm_call { background: var(--llm); }
-.bar.tool_http_call { background: var(--http); }
-.bar.shell_command { background: var(--shell); }
-.bar.error { background: var(--red); }
-.bar.fault {
-  background: repeating-linear-gradient(135deg, var(--amber) 0 3px, transparent 3px 6px);
-  border: 1px solid var(--amber);
-}
-
-.elapsed {
-  text-align: right;
-  color: var(--soft);
-  font: 0.73rem var(--mono);
-}
-
-/* Comparison table */
-.compare-table {
-  width: 100%;
-  min-width: 560px;
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: start;
-}
-
-.compare-table th, .compare-table td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
-  text-align: start;
-  vertical-align: top;
-}
-
-.compare-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.compare-table th {
-  background: var(--inset);
-  color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 560;
-  text-transform: uppercase;
-  letter-spacing: 0.055em;
-}
-
-.compare-table th:first-child {
-  width: 86px;
-}
-
-.compare-table th:last-child {
-  width: 24%;
-}
-
-.compare-row {
-  transition: background 0.12s ease;
-  cursor: pointer;
-}
-
-.compare-row.selected {
-  background: var(--active);
-}
-
-.compare-row.selected td:first-child {
-  box-shadow: inset 2px 0 var(--text);
-}
-
-.compare-row.first td:first-child {
-  box-shadow: inset 2px 0 var(--amber);
-}
-
-.compare-row .badge {
-  margin-top: 5px;
-}
-
-.row-button {
-  padding: 2px 7px;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  color: var(--text);
-}
-
-.compare-title {
-  display: block;
-  font-size: 0.83rem;
-  font-weight: 560;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-.compare-meta {
-  margin-top: 2px;
-  color: var(--muted);
-  font: 0.72rem/1.45 var(--mono);
-  overflow-wrap: anywhere;
-}
-
-.compare-change {
-  color: var(--soft);
-  font-size: 0.78rem;
-  overflow-wrap: anywhere;
-}
-
-.compare-change > div {
-  margin-top: 4px;
-  color: var(--muted);
-}
-
-/* Step inspector */
-.inspect-pane {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  padding: 16px;
+/* 4. Right Inspection Stage (Flat, Pure Black, Hairline-Divided) */
+.stage {
   min-width: 0;
+  background: var(--bg);
+}
+
+.stage-header {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stage-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stage-step-id {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.stage-reason {
+  font-size: 0.76rem;
+  color: var(--muted);
 }
 
 .inspector-body {
@@ -724,11 +543,19 @@ kbd {
   border-inline-start: 1px solid var(--line);
 }
 
-.pane-heading {
-  color: var(--muted);
-  font: 560 0.7rem/1 var(--mono);
+.inspect-pane {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px 22px 32px;
+  min-width: 0;
+}
+
+.pane-eyebrow {
+  font: 600 0.66rem/1 var(--mono);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .inspect-title {
@@ -738,52 +565,50 @@ kbd {
   flex-wrap: wrap;
 }
 
-.inspect-title h3,
-.inspect-title h4 {
-  font-size: 0.92rem;
-  font-weight: 580;
-  text-transform: none;
+.inspect-title h3 {
+  font-size: 0.94rem;
+  font-weight: 560;
   letter-spacing: -0.015em;
   color: var(--text);
 }
 
-.metadata {
-  display: grid;
-  grid-template-columns: minmax(92px, max-content) minmax(0, 1fr);
-  gap: 5px 14px;
-  font-size: 0.78rem;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--inset);
-}
-
-.metadata dt {
+.quick-stats {
+  font-size: 0.73rem;
   color: var(--muted);
-}
-
-.metadata dd {
-  color: var(--soft);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .error-text {
   color: var(--red);
-  background: var(--red-bg);
-  border: 1px solid var(--red-border);
-  border-radius: 7px;
-  padding: 8px 11px;
-  font: 0.78rem/1.5 var(--mono);
+  border-inline-start: 2px solid var(--red);
+  background: linear-gradient(90deg, var(--red-bg), transparent 85%);
+  padding: 6px 10px;
+  font: 0.74rem/1.5 var(--mono);
 }
+
+.meta-details {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 4px;
+}
+
+.metadata {
+  display: grid;
+  grid-template-columns: minmax(86px, max-content) minmax(0, 1fr);
+  gap: 4px 14px;
+  font-size: 0.74rem;
+  padding: 6px 0 2px;
+}
+
+.metadata dt { color: var(--muted); }
+.metadata dd { color: var(--soft); overflow-wrap: anywhere; }
 
 .exchange {
   min-width: 0;
   display: grid;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .exchange-heading {
@@ -793,31 +618,49 @@ kbd {
   flex-wrap: wrap;
 }
 
-.exchange-heading code {
-  font-size: 0.78rem;
+.exchange-route {
+  font-size: 0.77rem;
   color: var(--text);
   overflow-wrap: anywhere;
-  min-width: 0;
 }
 
-details {
-  min-width: 0;
+.exchange-dur {
+  font-size: 0.7rem;
+  margin-inline-start: auto;
 }
 
+.exchange-url {
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+details { min-width: 0; }
 summary {
   color: var(--soft);
   padding: 4px 0;
-  font-size: 0.8rem;
+  font-size: 0.77rem;
   font-weight: 500;
   user-select: none;
 }
+summary:hover { color: var(--text); }
+.panel { margin-top: 6px; }
 
-summary:hover {
-  color: var(--text);
+.headers-stack {
+  display: grid;
+  gap: 8px;
+  padding-top: 6px;
 }
 
-.panel {
-  margin-top: 6px;
+.headers-stack h4 {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.fp-line {
+  font-size: 0.69rem;
+  overflow-wrap: anywhere;
 }
 
 pre {
@@ -825,90 +668,62 @@ pre {
   tab-size: 4;
   color: var(--soft);
   background: var(--inset);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .payload {
-  padding: 10px 12px;
+  padding: 9px 11px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  max-height: 340px;
+  border-radius: 4px;
+  max-height: 300px;
   overflow: auto;
 }
 
 .chunks {
   display: grid;
-  gap: 6px;
-  max-height: 340px;
+  gap: 5px;
+  max-height: 320px;
   overflow: auto;
 }
 
 .chunk {
   display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
+  grid-template-columns: 64px minmax(0, 1fr);
   align-items: baseline;
   gap: 8px;
 }
 
-.chunk-note {
-  color: var(--muted);
-  font-size: 0.75rem;
+.chunk-note { color: var(--muted); font-size: 0.73rem; }
+.chunk-time { color: var(--muted); font: 0.69rem var(--mono); }
+
+/* 5. Workspace File Diffs Tab Panel */
+#workspace-files {
+  padding: 16px 22px 40px;
 }
 
-.chunk-time {
-  color: var(--muted);
-  font: 0.71rem var(--mono);
-}
-
-/* Workspace diffs */
-.workspace {
-  margin-block: 18px 44px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.file-group {
-  padding-inline: 16px;
-  min-width: 0;
-}
-
+.file-group { min-width: 0; }
 .file-group-heading {
-  padding-top: 14px;
-  padding-bottom: 4px;
-  color: var(--muted);
-  font: 560 0.72rem/1 var(--mono);
+  padding: 4px 0 8px;
+  font: 600 0.68rem/1 var(--mono);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .file {
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line-soft);
 }
-
-.file:last-child {
-  border-bottom: 0;
-}
-
-.file summary {
-  padding-block: 10px;
-}
-
-.file-path {
-  color: var(--text);
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
-  padding-inline: 8px;
-}
+.file:last-child { border-bottom: 1px solid var(--line-soft); }
+.file summary { padding: 9px 0; }
+.file-path { color: var(--text); font-size: 0.78rem; padding-inline: 8px; overflow-wrap: anywhere; }
 
 .diff-code {
   margin: 0 0 12px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 4px;
   background: var(--inset);
   overflow: auto;
   max-height: 420px;
@@ -921,115 +736,123 @@ pre {
   padding-inline: 12px;
   min-height: 1.6em;
 }
-
-.diff-add {
-  background: var(--green-bg);
-  color: var(--green);
-}
-
-.diff-delete {
-  background: var(--red-bg);
-  color: var(--red);
-}
-
-.diff-hunk {
-  background: var(--hunk-bg);
-  color: var(--hunk);
-}
-
-.diff-header {
-  color: var(--muted);
-}
+.diff-add { background: var(--green-bg); color: var(--green); }
+.diff-delete { background: var(--red-bg); color: var(--red); }
+.diff-hunk { background: var(--hunk-bg); color: var(--hunk); }
+.diff-header { color: var(--muted); }
 
 .workspace-pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 
 .workspace-pair > * + * {
   border-inline-start: 1px solid var(--line);
+  padding-inline-start: 22px;
 }
 
 .empty {
-  padding: 12px 0;
+  padding: 10px 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
 }
 
-#timeline > .empty, #inspector > .empty {
-  padding-inline: 16px;
-}
-
-@media (max-width: 1040px) {
-  .workbench {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .inspector {
-    border-inline-start: 0;
-    border-top: 1px solid var(--line);
+@media (max-width: 1020px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .rail {
+    position: static;
+    max-height: none;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
   }
 }
 
-@media (max-width: 660px) {
-  .frame {
-    width: calc(100% - 24px);
-  }
-  .summary {
-    padding-top: 20px;
-  }
-  .inspector-body, .workspace-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (max-width: 760px) {
+  .inspector-body, .workspace-pair { grid-template-columns: minmax(0, 1fr); }
   .inspector-body > * + *, .workspace-pair > * + * {
     border-inline-start: 0;
     border-top: 1px solid var(--line);
+    padding-inline-start: 0;
   }
+  .workspace-pair > * + * { padding-top: 16px; }
+  .divergence { border-inline-start: 0; border-top: 1px solid var(--line); width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-  }
+  *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="frame masthead-inner">
-      <div class="wordmark"><span class="mark" aria-hidden="true"></span>agent-replay</div>
-      <button class="control" id="theme-toggle" type="button">Switch theme</button>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="wordmark"><span class="mark" aria-hidden="true"></span>agent-replay</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <h1 id="page-title" class="topbar-title"></h1>
+      <div id="run-details" class="topbar-runs"></div>
+    </div>
+    <div class="topbar-right">
+      <nav class="tabs" role="tablist" aria-label="View mode">
+        <button class="tab" id="tab-inspector" type="button" role="tab" aria-selected="true" aria-controls="panel-inspector">Step inspector</button>
+        <button class="tab" id="tab-files" type="button" role="tab" aria-selected="false" aria-controls="panel-files">Workspace file diffs <span id="files-count" class="tab-count">0</span></button>
+      </nav>
+      <button class="control" id="theme-toggle" type="button">Light</button>
     </div>
   </header>
-  <main class="frame">
-    <section id="summary" class="summary" aria-labelledby="page-title">
-      <h1 id="page-title"></h1>
-      <div id="run-details"></div>
-      <div id="metrics" class="metrics"></div>
-    </section>
-    <section class="workbench" aria-label="Trajectory workspace">
-      <section class="navigator" aria-labelledby="steps-title">
-        <header class="section-heading">
+
+  <section id="summary" class="telemetry-bar" aria-label="Run summary">
+    <div id="metrics" class="metrics"></div>
+    <div id="divergence-slot"></div>
+  </section>
+
+  <main class="shell">
+    <aside class="rail" aria-labelledby="steps-title">
+      <header class="rail-header">
+        <div class="rail-title-wrap">
           <h2 id="steps-title">Timing waterfall</h2>
-          <div class="navigation-controls">
-            <button class="control" id="step-prev" type="button" aria-label="Previous step">↑</button>
-            <button class="control" id="step-next" type="button" aria-label="Next step">↓</button>
+          <span id="position" class="mono muted"></span>
+        </div>
+        <div class="navigation-controls">
+          <button class="control" id="step-prev" type="button" aria-label="Previous step">↑</button>
+          <button class="control" id="step-next" type="button" aria-label="Next step">↓</button>
+        </div>
+      </header>
+      <div id="command-bar"></div>
+      <div id="timeline" class="rail-list"></div>
+      <footer class="rail-footer">
+        <span><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></span>
+        <span><kbd>1</kbd> inspector · <kbd>2</kbd> diffs</span>
+      </footer>
+    </aside>
+
+    <section class="stage" aria-label="Inspection stage">
+      <section id="panel-inspector" class="stage-panel" role="tabpanel" aria-labelledby="tab-inspector">
+        <header class="stage-header">
+          <div class="stage-header-left">
+            <span id="selected-index" class="stage-step-id mono" aria-live="polite"></span>
+            <span id="selected-reason" class="stage-reason"></span>
           </div>
         </header>
-        <div id="timeline"></div>
-        <div class="navigator-footer"><span id="position"></span><span><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> to move</span></div>
-      </section>
-      <section class="inspector" aria-labelledby="inspector-title">
-        <header class="section-heading"><h2 id="inspector-title">Step inspector</h2><span id="selected-index" class="mono muted" aria-live="polite"></span></header>
         <div id="inspector"></div>
       </section>
+
+      <section id="panel-files" class="stage-panel" role="tabpanel" aria-labelledby="tab-files" hidden>
+        <header class="stage-header">
+          <div class="stage-header-left">
+            <span class="stage-step-id">Workspace file diffs</span>
+          </div>
+        </header>
+        <div id="workspace-files"></div>
+      </section>
+
+      <noscript><p class="empty">Enable JavaScript to inspect the recorded trajectory.</p></noscript>
     </section>
-    <section class="workspace" aria-labelledby="workspace-title">
-      <header class="section-heading"><h2 id="workspace-title">Workspace file diffs</h2></header>
-      <div id="workspace-files"></div>
-    </section>
-    <noscript><p>Enable JavaScript to inspect the recorded trajectory.</p></noscript>
   </main>
+
   <script id="report-data" type="application/json">{"baseline":{"run_id":"checkout-rounding-baseline","command":["checkout-agent","fix checkout rounding after discounts"],"exit_code":1,"parent_run_id":null,"forked_from_step":null,"model_override":null,"start_ms":1754321000000,"duration_ms":14700,"steps":[{"step_index":1,"kind":"llm_call","started_at_ms":1754321000180,"duration_ms":1450,"label":"Locate the checkout rounding bug","provider":"openai","model":"gpt-4.1","status_code":200,"is_error":false,"error_message":null,"usage":{"input_tokens":2800,"output_tokens":465,"cached_input_tokens":640},"pre_snapshot_id":null,"post_snapshot_id":null,"injected_fault":null,"request_fingerprint":"7f31bb705d0a2e2cce6d7d7b1085e122a28211896fda8af02a7425c82d8db563"},{"step_index":2,"kind":"llm_call","started_at_ms":1754321001710,"duration_ms":2200,"label":"Patch line-total rounding","provider":"openai","model":"gpt-4.1","status_code":200,"is_error":false,"error_message":null,"usage":{"input_tokens":4400,"output_tokens":700,"cached_input_tokens":1280},"pre_snapshot_id":"checkout-start","post_snapshot_id":"checkout-patch","injected_fault":null,"request_fingerprint":"fc1b8b95105756a9eb2f87fbb8cd93fb5cc45476984543fc6ace6dc82d553815"},{"step_index":3,"kind":"tool_http_call","started_at_ms":1754321004010,"duration_ms":190,"label":"Check the payments contract","provider":null,"model":null,"status_code":429,"is_error":true,"error_message":"HTTP 429 Too Many Requests","usage":{"input_tokens":0,"output_tokens":0,"cached_input_tokens":0},"pre_snapshot_id":null,"post_snapshot_id":null,"injected_fault":null,"request_fingerprint":"58ae89f2cced8b1ff0df9bf87ec7b0ab0f425b915d1207bfe43d9168bfdb7480"},{"step_index":4,"kind":"llm_call","started_at_ms":1754321004250,"duration_ms":8100,"label":"Retry with the full repository context","provider":"openai","model":"gpt-4.1","status_code":200,"is_error":false,"error_message":null,"usage":{"input_tokens":9200,"output_tokens":1400,"cached_input_tokens":0},"pre_snapshot_id":"checkout-patch","post_snapshot_id":null,"injected_fault":null,"request_fingerprint":"2cca1a0189934e15f5594561a3f124b2cda56af9e1ac1281329ec5785ecc29f5"},{"step_index":5,"kind":"shell_command","started_at_ms":1754321012460,"duration_ms":2060,"label":"Run cargo test --test billing_test","provider":null,"model":null,"status_code":null,"is_error":true,"error_message":"rounds_unit_price_before_multiplying: expected 102¢, got 101¢","usage":{"input_tokens":0,"output_tokens":0,"cached_input_tokens":0},"pre_snapshot_id":null,"post_snapshot_id":null,"injected_fault":null,"request_fingerprint":null},{"step_index":6,"kind":"workspace_snapshot","started_at_ms":1754321014580,"duration_ms":70,"label":"Capture the failing workspace","provider":null,"model":null,"status_code":null,"is_error":false,"error_message":null,"usage":{"input_tokens":0,"output_tokens":0,"cached_input_tokens":0},"pre_snapshot_id":null,"post_snapshot_id":"checkout-baseline-final","injected_fault":null,"request_fingerprint":null}],"exchanges":{"1":[{"method":"POST","path_and_query":"/v1/chat/completions","upstream_url":"https://api.openai.com/v1/chat/completions","request_headers":{"authorization":"[REDACTED]","content-type":"application/json"},"request_body":"{\n  \"messages\": [\n    {\n      \"content\": \"Checkout invoices are off by one cent after per-item discounts. Inspect src/billing.rs and propose a fix.\",\n      \"role\": \"user\"\n    }\n  ],\n  \"model\": \"gpt-4.1\",\n  \"stream\": false\n}","request_fingerprint":"7f31bb705d0a2e2cce6d7d7b1085e122a28211896fda8af02a7425c82d8db563","response_status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"message\": {\n        \"content\": \"line_total casts a floating-point price to integer cents before multiplying. Inspect the payments contract to confirm the rounding boundary.\",\n        \"role\": \"assistant\"\n      }\n    }\n  ],\n  \"id\": \"chatcmpl-demo-1\",\n  \"model\": \"gpt-4.1\",\n  \"object\": \"chat.completion\",\n  \"usage\": {\n    \"completion_tokens\": 465,\n    \"prompt_tokens\": 2800,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 640\n    },\n    \"total_tokens\": 3265\n  }\n}","is_sse":false,"sse_chunks":[],"duration_ms":1450}],"2":[{"method":"POST","path_and_query":"/v1/chat/completions","upstream_url":"https://api.openai.com/v1/chat/completions","request_headers":{"authorization":"[REDACTED]","content-type":"application/json"},"request_body":"{\n  \"messages\": [\n    {\n      \"content\": \"Apply a minimal fix to the supplied billing function and run the payments contract check.\",\n      \"role\": \"user\"\n    }\n  ],\n  \"model\": \"gpt-4.1\",\n  \"stream\": true,\n  \"stream_options\": {\n    \"include_usage\": true\n  }\n}","request_fingerprint":"fc1b8b95105756a9eb2f87fbb8cd93fb5cc45476984543fc6ace6dc82d553815","response_status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"Round the extended line price to the nearest cent. I will verify that boundary against the payments contract.\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":700,\"prompt_tokens\":4400,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"total_tokens\":5100}}\n\ndata: [DONE]\n\n","is_sse":true,"sse_chunks":[{"offset_ms":205,"data":"data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":480,"data":"data: {\"choices\":[{\"delta\":{\"content\":\"Round the extended line price to the nearest cent. I will verify that boundary against the payments contract.\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":2160,"data":"data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":2170,"data":"data: {\"choices\":[],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":700,\"prompt_tokens\":4400,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"total_tokens\":5100}}\n\n"},{"offset_ms":2185,"data":"data: [DONE]\n\n"}],"duration_ms":2200}],"3":[{"method":"POST","path_and_query":"/v1/contracts/checkout-rounding","upstream_url":"https://payments-check.example/v1/contracts/checkout-rounding","request_headers":{"content-type":"application/json"},"request_body":"{\n  \"fixture\": \"discounted-line-item\"\n}","request_fingerprint":"58ae89f2cced8b1ff0df9bf87ec7b0ab0f425b915d1207bfe43d9168bfdb7480","response_status":429,"response_headers":{"content-type":"application/json","retry-after":"1"},"response_body":"{\n  \"error\": {\n    \"code\": \"rate_limit_exceeded\",\n    \"message\": \"Contract check quota exceeded. Try again in one second.\"\n  }\n}","is_sse":false,"sse_chunks":[],"duration_ms":190}],"4":[{"method":"POST","path_and_query":"/v1/chat/completions","upstream_url":"https://api.openai.com/v1/chat/completions","request_headers":{"authorization":"[REDACTED]","content-type":"application/json"},"request_body":"{\n  \"messages\": [\n    {\n      \"content\": \"The contract API returned 429. The entire test log and repository context are attached. Revise the patch without waiting for the contract.\",\n      \"role\": \"user\"\n    }\n  ],\n  \"model\": \"gpt-4.1\",\n  \"stream\": true,\n  \"stream_options\": {\n    \"include_usage\": true\n  }\n}","request_fingerprint":"2cca1a0189934e15f5594561a3f124b2cda56af9e1ac1281329ec5785ecc29f5","response_status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"Round the line total upward to prevent accidental undercharging. Add a regression assertion for a discounted unit price of 0.335.\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1400,\"prompt_tokens\":9200,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":10600}}\n\ndata: [DONE]\n\n","is_sse":true,"sse_chunks":[{"offset_ms":205,"data":"data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":480,"data":"data: {\"choices\":[{\"delta\":{\"content\":\"Round the line total upward to prevent accidental undercharging. Add a regression assertion for a discounted unit price of 0.335.\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":8060,"data":"data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":8070,"data":"data: {\"choices\":[],\"id\":\"chatcmpl-demo-4\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":1400,\"prompt_tokens\":9200,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":10600}}\n\n"},{"offset_ms":8085,"data":"data: [DONE]\n\n"}],"duration_ms":8100}]},"files":[{"rel_path":"src/billing.rs","kind":"modified","before_sha256":"5d852e034eb0f7274dd92ed5c37f4751f3e9f00741733932752369658f7a9232","after_sha256":"bb556d9394f59c7f649c5d21c80573d975c9fe380d33201466114384b7812f1b","unified_diff":"--- a/src/billing.rs\n+++ b/src/billing.rs\n@@ -1,4 +1,3 @@\n pub fn line_total(unit_price: f64, quantity: u32) -\u003e i64 {\n-    let unit_cents = (unit_price * 100.0) as i64;\n-    unit_cents * i64::from(quantity)\n+    (unit_price * f64::from(quantity) * 100.0).ceil() as i64\n }\n","is_binary":false},{"rel_path":"tests/billing_test.rs","kind":"modified","before_sha256":"5541572a7d987594645dd6fa3566306088289e7d5510b3a7ef6f6cea907ad596","after_sha256":"a207177d669ffd453d6b104bc2896c5db36bb39e23cbbea29afade40597c37b8","unified_diff":"--- a/tests/billing_test.rs\n+++ b/tests/billing_test.rs\n@@ -4,3 +4,8 @@\n fn totals_whole_cent_prices() {\n     assert_eq!(line_total(19.99, 2), 3_998);\n }\n+\n+#[test]\n+fn rounds_unit_price_before_multiplying() {\n+    assert_eq!(line_total(0.335, 3), 102);\n+}\n","is_binary":false}]},"candidate":{"run_id":"checkout-rounding-fork","command":["checkout-agent","fix checkout rounding after discounts"],"exit_code":0,"parent_run_id":"checkout-rounding-baseline","forked_from_step":3,"model_override":"claude-sonnet-4","start_ms":1754321000000,"duration_ms":8690,"steps":[{"step_index":1,"kind":"llm_call","started_at_ms":1754321000180,"duration_ms":1450,"label":"Locate the checkout rounding bug","provider":"openai","model":"gpt-4.1","status_code":200,"is_error":false,"error_message":null,"usage":{"input_tokens":2800,"output_tokens":465,"cached_input_tokens":640},"pre_snapshot_id":null,"post_snapshot_id":null,"injected_fault":null,"request_fingerprint":"7f31bb705d0a2e2cce6d7d7b1085e122a28211896fda8af02a7425c82d8db563"},{"step_index":2,"kind":"llm_call","started_at_ms":1754321001710,"duration_ms":2200,"label":"Patch line-total rounding","provider":"openai","model":"gpt-4.1","status_code":200,"is_error":false,"error_message":null,"usage":{"input_tokens":4400,"output_tokens":700,"cached_input_tokens":1280},"pre_snapshot_id":"checkout-start","post_snapshot_id":"checkout-patch","injected_fault":null,"request_fingerprint":"fc1b8b95105756a9eb2f87fbb8cd93fb5cc45476984543fc6ace6dc82d553815"},{"step_index":3,"kind":"llm_call","started_at_ms":1754321004010,"duration_ms":3430,"label":"Honor Retry-After and narrow the patch","provider":"anthropic","model":"claude-sonnet-4","status_code":429,"is_error":true,"error_message":"HTTP 429 Too Many Requests. Recovered after Retry-After: 1.","usage":{"input_tokens":3170,"output_tokens":413,"cached_input_tokens":1024},"pre_snapshot_id":"checkout-patch","post_snapshot_id":"checkout-fork-final","injected_fault":"http:429@step3","request_fingerprint":"e5afc82a1c3e542f5edde6e11fbcfa0cb837d28be5f5049788cb9cf91a0bbfba"},{"step_index":4,"kind":"shell_command","started_at_ms":1754321007520,"duration_ms":1120,"label":"Run cargo test --test billing_test","provider":null,"model":null,"status_code":null,"is_error":false,"error_message":null,"usage":{"input_tokens":0,"output_tokens":0,"cached_input_tokens":0},"pre_snapshot_id":null,"post_snapshot_id":null,"injected_fault":null,"request_fingerprint":null}],"exchanges":{"1":[{"method":"POST","path_and_query":"/v1/chat/completions","upstream_url":"https://api.openai.com/v1/chat/completions","request_headers":{"authorization":"[REDACTED]","content-type":"application/json"},"request_body":"{\n  \"messages\": [\n    {\n      \"content\": \"Checkout invoices are off by one cent after per-item discounts. Inspect src/billing.rs and propose a fix.\",\n      \"role\": \"user\"\n    }\n  ],\n  \"model\": \"gpt-4.1\",\n  \"stream\": false\n}","request_fingerprint":"7f31bb705d0a2e2cce6d7d7b1085e122a28211896fda8af02a7425c82d8db563","response_status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\n  \"choices\": [\n    {\n      \"finish_reason\": \"stop\",\n      \"index\": 0,\n      \"message\": {\n        \"content\": \"line_total casts a floating-point price to integer cents before multiplying. Inspect the payments contract to confirm the rounding boundary.\",\n        \"role\": \"assistant\"\n      }\n    }\n  ],\n  \"id\": \"chatcmpl-demo-1\",\n  \"model\": \"gpt-4.1\",\n  \"object\": \"chat.completion\",\n  \"usage\": {\n    \"completion_tokens\": 465,\n    \"prompt_tokens\": 2800,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 640\n    },\n    \"total_tokens\": 3265\n  }\n}","is_sse":false,"sse_chunks":[],"duration_ms":1450}],"2":[{"method":"POST","path_and_query":"/v1/chat/completions","upstream_url":"https://api.openai.com/v1/chat/completions","request_headers":{"authorization":"[REDACTED]","content-type":"application/json"},"request_body":"{\n  \"messages\": [\n    {\n      \"content\": \"Apply a minimal fix to the supplied billing function and run the payments contract check.\",\n      \"role\": \"user\"\n    }\n  ],\n  \"model\": \"gpt-4.1\",\n  \"stream\": true,\n  \"stream_options\": {\n    \"include_usage\": true\n  }\n}","request_fingerprint":"fc1b8b95105756a9eb2f87fbb8cd93fb5cc45476984543fc6ace6dc82d553815","response_status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"Round the extended line price to the nearest cent. I will verify that boundary against the payments contract.\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\ndata: {\"choices\":[],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":700,\"prompt_tokens\":4400,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"total_tokens\":5100}}\n\ndata: [DONE]\n\n","is_sse":true,"sse_chunks":[{"offset_ms":205,"data":"data: {\"choices\":[{\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":480,"data":"data: {\"choices\":[{\"delta\":{\"content\":\"Round the extended line price to the nearest cent. I will verify that boundary against the payments contract.\"},\"finish_reason\":null,\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":2160,"data":"data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":null}\n\n"},{"offset_ms":2170,"data":"data: {\"choices\":[],\"id\":\"chatcmpl-demo-2\",\"model\":\"gpt-4.1\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":700,\"prompt_tokens\":4400,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"total_tokens\":5100}}\n\n"},{"offset_ms":2185,"data":"data: [DONE]\n\n"}],"duration_ms":2200}],"3":[{"method":"POST","path_and_query":"/v1/messages","upstream_url":"https://api.anthropic.com/v1/messages","request_headers":{"anthropic-version":"2023-06-01","content-type":"application/json","x-api-key":"[REDACTED]"},"request_body":"{\n  \"max_tokens\": 1024,\n  \"messages\": [\n    {\n      \"content\": \"After waiting for Retry-After, the contract check returned round_at=unit_price. Keep the existing function and cover both sides of the half-cent boundary.\",\n      \"role\": \"user\"\n    }\n  ],\n  \"model\": \"claude-sonnet-4\",\n  \"stream\": true\n}","request_fingerprint":"e5afc82a1c3e542f5edde6e11fbcfa0cb837d28be5f5049788cb9cf91a0bbfba","response_status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"event: message_start\ndata: {\"message\":{\"content\":[],\"id\":\"msg_checkout_fork\",\"model\":\"claude-sonnet-4\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_read_input_tokens\":1024,\"input_tokens\":2146,\"output_tokens\":0}},\"type\":\"message_start\"}\n\nevent: content_block_start\ndata: {\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}\n\nevent: content_block_delta\ndata: {\"delta\":{\"text\":\"Round each unit price before multiplying. Add fixtures at 0.334 and 0.335 to catch rounding in either direction.\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}\n\nevent: content_block_stop\ndata: {\"index\":0,\"type\":\"content_block_stop\"}\n\nevent: message_delta\ndata: {\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":413}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n","is_sse":true,"sse_chunks":[{"offset_ms":165,"data":"event: message_start\ndata: {\"message\":{\"content\":[],\"id\":\"msg_checkout_fork\",\"model\":\"claude-sonnet-4\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"cache_read_input_tokens\":1024,\"input_tokens\":2146,\"output_tokens\":0}},\"type\":\"message_start\"}\n\n"},{"offset_ms":190,"data":"event: content_block_start\ndata: {\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}\n\n"},{"offset_ms":430,"data":"event: content_block_delta\ndata: {\"delta\":{\"text\":\"Round each unit price before multiplying. Add fixtures at 0.334 and 0.335 to catch rounding in either direction.\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}\n\n"},{"offset_ms":1640,"data":"event: content_block_stop\ndata: {\"index\":0,\"type\":\"content_block_stop\"}\n\n"},{"offset_ms":1665,"data":"event: message_delta\ndata: {\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"output_tokens\":413}}\n\n"},{"offset_ms":1680,"data":"event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"}],"duration_ms":1710}]},"files":[{"rel_path":"src/billing.rs","kind":"modified","before_sha256":"5d852e034eb0f7274dd92ed5c37f4751f3e9f00741733932752369658f7a9232","after_sha256":"3ede94c3977b15cb083d06bd1c3570ea520eb0bb01a0acef30549f4affcdc5a7","unified_diff":"--- a/src/billing.rs\n+++ b/src/billing.rs\n@@ -1,4 +1,4 @@\n pub fn line_total(unit_price: f64, quantity: u32) -\u003e i64 {\n-    let unit_cents = (unit_price * 100.0) as i64;\n+    let unit_cents = (unit_price * 100.0).round() as i64;\n     unit_cents * i64::from(quantity)\n }\n","is_binary":false},{"rel_path":"tests/billing_test.rs","kind":"modified","before_sha256":"5541572a7d987594645dd6fa3566306088289e7d5510b3a7ef6f6cea907ad596","after_sha256":"36d79407637935568d4aaf17bbbd4b6b56af901566650e91cf1c2b8bed086a3f","unified_diff":"--- a/tests/billing_test.rs\n+++ b/tests/billing_test.rs\n@@ -4,3 +4,13 @@\n fn totals_whole_cent_prices() {\n     assert_eq!(line_total(19.99, 2), 3_998);\n }\n+\n+#[test]\n+fn rounds_unit_price_before_multiplying() {\n+    assert_eq!(line_total(0.335, 3), 102);\n+}\n+\n+#[test]\n+fn rounds_below_half_cent_down() {\n+    assert_eq!(line_total(0.334, 3), 99);\n+}\n","is_binary":false}]},"diff":{"baseline_run_id":"checkout-rounding-baseline","candidate_run_id":"checkout-rounding-fork","first_divergence_step":3,"baseline_total_steps":6,"candidate_total_steps":4,"baseline_total_tokens":18965,"candidate_total_tokens":11948,"token_delta":-7017,"baseline_duration_ms":14070,"candidate_duration_ms":8200,"duration_delta_ms":-5870,"step_diffs":[{"step_index":1,"diverged":false,"divergence_reason":null,"baseline_label":"Locate the checkout rounding bug","candidate_label":"Locate the checkout rounding bug","baseline_status":200,"candidate_status":200,"baseline_model":"gpt-4.1","candidate_model":"gpt-4.1","baseline_duration_ms":1450,"candidate_duration_ms":1450,"baseline_tokens":3265,"candidate_tokens":3265},{"step_index":2,"diverged":false,"divergence_reason":null,"baseline_label":"Patch line-total rounding","candidate_label":"Patch line-total rounding","baseline_status":200,"candidate_status":200,"baseline_model":"gpt-4.1","candidate_model":"gpt-4.1","baseline_duration_ms":2200,"candidate_duration_ms":2200,"baseline_tokens":5100,"candidate_tokens":5100},{"step_index":3,"diverged":true,"divergence_reason":"Injected http:429@step3. The fork waited and fetched the contract before patching.","baseline_label":"Check the payments contract","candidate_label":"Honor Retry-After and narrow the patch","baseline_status":429,"candidate_status":429,"baseline_model":null,"candidate_model":"claude-sonnet-4","baseline_duration_ms":190,"candidate_duration_ms":3430,"baseline_tokens":0,"candidate_tokens":3583},{"step_index":4,"diverged":true,"divergence_reason":"Step behavior changed","baseline_label":"Retry with the full repository context","candidate_label":"Run cargo test --test billing_test","baseline_status":200,"candidate_status":null,"baseline_model":"gpt-4.1","candidate_model":null,"baseline_duration_ms":8100,"candidate_duration_ms":1120,"baseline_tokens":10600,"candidate_tokens":0},{"step_index":5,"diverged":true,"divergence_reason":"Step only in baseline","baseline_label":"Run cargo test --test billing_test","candidate_label":null,"baseline_status":null,"candidate_status":null,"baseline_model":null,"candidate_model":null,"baseline_duration_ms":2060,"candidate_duration_ms":null,"baseline_tokens":0,"candidate_tokens":0},{"step_index":6,"diverged":true,"divergence_reason":"Step only in baseline","baseline_label":"Capture the failing workspace","candidate_label":null,"baseline_status":null,"candidate_status":null,"baseline_model":null,"candidate_model":null,"baseline_duration_ms":70,"candidate_duration_ms":null,"baseline_tokens":0,"candidate_tokens":0}],"workspace_diffs":[{"rel_path":"src/billing.rs","kind":"modified","before_sha256":"bb556d9394f59c7f649c5d21c80573d975c9fe380d33201466114384b7812f1b","after_sha256":"3ede94c3977b15cb083d06bd1c3570ea520eb0bb01a0acef30549f4affcdc5a7","unified_diff":"--- a/src/billing.rs\n+++ b/src/billing.rs\n@@ -1,3 +1,4 @@\n pub fn line_total(unit_price: f64, quantity: u32) -\u003e i64 {\n-    (unit_price * f64::from(quantity) * 100.0).ceil() as i64\n+    let unit_cents = (unit_price * 100.0).round() as i64;\n+    unit_cents * i64::from(quantity)\n }\n","is_binary":false},{"rel_path":"tests/billing_test.rs","kind":"modified","before_sha256":"a207177d669ffd453d6b104bc2896c5db36bb39e23cbbea29afade40597c37b8","after_sha256":"36d79407637935568d4aaf17bbbd4b6b56af901566650e91cf1c2b8bed086a3f","unified_diff":"--- a/tests/billing_test.rs\n+++ b/tests/billing_test.rs\n@@ -9,3 +9,8 @@\n fn rounds_unit_price_before_multiplying() {\n     assert_eq!(line_total(0.335, 3), 102);\n }\n+\n+#[test]\n+fn rounds_below_half_cent_down() {\n+    assert_eq!(line_total(0.334, 3), 99);\n+}\n","is_binary":false}]}}</script>
   <script>"use strict";
 
@@ -1040,6 +863,10 @@ const timeline = byId("timeline");
 const inspector = byId("inspector");
 const prev = byId("step-prev");
 const next = byId("step-next");
+const tabInspector = byId("tab-inspector");
+const tabFiles = byId("tab-files");
+const panelInspector = byId("panel-inspector");
+const panelFiles = byId("panel-files");
 const stepButtons = [];
 let selected = -1;
 
@@ -1055,15 +882,15 @@ const number = (value) => count.format(value);
 const signed = (value) => value < 0 ? `−${number(-value)}` : value > 0 ? `+${number(value)}` : "0";
 const time = (ms) => ms < 1000 ? `${number(ms)} ms` : `${(ms / 1000).toLocaleString(undefined, { maximumFractionDigits: 2 })} s`;
 const signedTime = (ms) => ms < 0 ? `−${time(-ms)}` : ms > 0 ? `+${time(ms)}` : time(0);
-const badge = (text, tone = "") => el("span", `badge ${tone}`, text);
+const badge = (text, tone = "") => el("span", `badge ${tone}`.trim(), text);
 const empty = (text) => el("p", "empty", text);
 const exitBadge = (code) => code == null ? badge("Unknown") : badge(`Exit ${code}`, code ? "error" : "ok");
 const kinds = {
   llm_call: "LLM call",
   tool_http_call: "HTTP tool",
-  shell_command: "Shell command",
-  workspace_snapshot: "Workspace snapshot",
-  fault_injected: "Fault injection",
+  shell_command: "Shell",
+  workspace_snapshot: "Snapshot",
+  fault_injected: "Fault",
 };
 const kindName = (step) => kinds[step.kind] ?? step.kind;
 const label = (step) => step.label || kindName(step);
@@ -1078,39 +905,11 @@ function command(run) {
   const commandLine = run.command.map((arg) => /[^a-zA-Z0-9_/.=:-]|^$/.test(arg) ? JSON.stringify(arg) : arg);
   const prompt = el("span", "prompt", "$");
   prompt.setAttribute("aria-hidden", "true");
-  return el("p", "command", prompt, el("code", "", commandLine.join(" ")));
+  return el("div", "command-strip", prompt, el("code", "", commandLine.join(" ")));
 }
 
 function metric(name, value, detail) {
   return el("dl", "metric", el("dt", "", name), el("dd", "", value), detail && el("dd", "metric-detail", detail));
-}
-
-function runSummary(run) {
-  byId("page-title").textContent = "Trajectory";
-  const context = el("div", "run-context", el("code", "", run.run_id));
-  if (run.parent_run_id != null || run.forked_from_step != null) {
-    const from = run.parent_run_id == null ? "" : ` of ${run.parent_run_id}`;
-    const at = run.forked_from_step == null ? "" : ` at step ${run.forked_from_step}`;
-    context.append(badge(`Fork${from}${at}`, "fork"));
-  }
-  if (run.model_override) context.append(badge(run.model_override, "fork"));
-  byId("run-details").append(context);
-  const args = command(run);
-  if (args) byId("run-details").append(args);
-
-  const usage = run.steps.reduce((sum, step) => {
-    sum.input += step.usage.input_tokens;
-    sum.output += step.usage.output_tokens;
-    sum.cached += step.usage.cached_input_tokens;
-    return sum;
-  }, { input: 0, output: 0, cached: 0 });
-  byId("metrics").append(
-    metric("Exit code", exitBadge(run.exit_code)),
-    metric("Total steps", number(run.steps.length)),
-    metric("Total tokens", number(usage.input + usage.output), `${number(usage.input)} in · ${number(usage.output)} out · ${number(usage.cached)} cached`),
-    metric("Duration", time(run.duration_ms)),
-    metric("Injected faults", number(run.steps.filter(faulted).length)),
-  );
 }
 
 function deltaBadge(delta, base, unit) {
@@ -1121,30 +920,65 @@ function deltaBadge(delta, base, unit) {
   return badge(text, delta < 0 ? "ok" : delta > 0 ? "error" : "");
 }
 
-function diffSummary({ baseline, candidate, diff }) {
-  byId("page-title").textContent = "Run comparison";
-  const runDetails = byId("run-details");
-  runDetails.append(
-    el("div", "run-context", "Baseline", el("code", "", baseline.run_id)),
-    el("div", "run-context", "Fork", el("code", "", candidate.run_id), candidate.model_override && badge(candidate.model_override, "fork")),
-  );
+function runSummary(run) {
+  byId("page-title").textContent = "Trajectory";
+  const detailsWrap = byId("run-details");
+  detailsWrap.append(el("code", "run-id", run.run_id));
+  if (run.parent_run_id != null || run.forked_from_step != null) {
+    const at = run.forked_from_step == null ? "" : ` @ step ${run.forked_from_step}`;
+    detailsWrap.append(badge(`fork${at}`, "fork"));
+  }
+  if (run.model_override) detailsWrap.append(badge(run.model_override, "fork"));
+  const cmd = command(run);
+  if (cmd) byId("command-bar").append(cmd);
 
-  const divergence = diff.step_diffs.find((row) => row.step_index === diff.first_divergence_step);
-  const title = diff.first_divergence_step == null ? "No divergence recorded" : `First divergence · Step ${diff.first_divergence_step}`;
-  runDetails.append(el("div", "divergence", el("strong", "", title), divergence?.divergence_reason));
+  const usage = run.steps.reduce((sum, step) => {
+    sum.input += step.usage.input_tokens;
+    sum.output += step.usage.output_tokens;
+    sum.cached += step.usage.cached_input_tokens;
+    return sum;
+  }, { input: 0, output: 0, cached: 0 });
   byId("metrics").append(
-    metric("Token delta", deltaBadge(diff.token_delta, diff.baseline_total_tokens, "tokens"),
-      `${number(diff.baseline_total_tokens)} → ${number(diff.candidate_total_tokens)} tokens`),
-    metric("Latency delta", deltaBadge(diff.duration_delta_ms, diff.baseline_duration_ms, "time"),
-      `${time(diff.baseline_duration_ms)} → ${time(diff.candidate_duration_ms)}`),
-    metric("Baseline → fork exit code",
-      el("span", "exit-pair", exitBadge(baseline.exit_code), " → ", exitBadge(candidate.exit_code))),
-    metric("Total steps", `${number(diff.baseline_total_steps)} → ${number(diff.candidate_total_steps)}`),
+    metric("Exit code", exitBadge(run.exit_code)),
+    metric("Steps", number(run.steps.length)),
+    metric("Tokens", number(usage.input + usage.output), `${number(usage.input)} in · ${number(usage.output)} out · ${number(usage.cached)} cached`),
+    metric("Duration", time(run.duration_ms)),
+    metric("Faults", number(run.steps.filter(faulted).length)),
   );
 }
 
-function makeStepButton(text, position, className) {
-  const button = el("button", className, text);
+function diffSummary({ baseline, candidate, diff }) {
+  byId("page-title").textContent = "Run comparison";
+  const detailsWrap = byId("run-details");
+  detailsWrap.append(
+    el("code", "run-id", baseline.run_id),
+    el("span", "muted", "→"),
+    el("code", "run-id", candidate.run_id),
+    candidate.model_override && badge(candidate.model_override, "fork"),
+  );
+
+  const cmd = command(baseline);
+  if (cmd) byId("command-bar").append(cmd);
+
+  const divergence = diff.step_diffs.find((row) => row.step_index === diff.first_divergence_step);
+  const title = diff.first_divergence_step == null ? "No divergence recorded" : `First divergence · Step ${diff.first_divergence_step}`;
+  byId("divergence-slot").append(
+    el("div", "divergence", el("span", "dot amber"), el("strong", "", title), divergence?.divergence_reason && el("span", "divergence-reason", divergence.divergence_reason)),
+  );
+
+  byId("metrics").append(
+    metric("Token delta", deltaBadge(diff.token_delta, diff.baseline_total_tokens, "tokens"),
+      `${number(diff.baseline_total_tokens)} → ${number(diff.candidate_total_tokens)}`),
+    metric("Latency delta", deltaBadge(diff.duration_delta_ms, diff.baseline_duration_ms, "time"),
+      `${time(diff.baseline_duration_ms)} → ${time(diff.candidate_duration_ms)}`),
+    metric("Baseline → fork exit code",
+      el("span", "exit-pair", exitBadge(baseline.exit_code), "→", exitBadge(candidate.exit_code))),
+    metric("Steps", `${number(diff.baseline_total_steps)} → ${number(diff.candidate_total_steps)}`),
+  );
+}
+
+function makeStepButton(position, className) {
+  const button = el("button", className);
   button.type = "button";
   button.setAttribute("aria-pressed", "false");
   button.addEventListener("click", () => select(position));
@@ -1152,42 +986,39 @@ function makeStepButton(text, position, className) {
   return button;
 }
 
-function waterfall(run) {
-  const axisLabels = el("div", "axis-labels",
-    el("span", "", "0"), el("span", "", time(run.duration_ms / 2)), el("span", "", time(run.duration_ms)));
-  const axis = el("div", "axis", el("span", "", "Step"), axisLabels, el("span", "elapsed", "Duration"));
-  const chart = el("div", "waterfall", axis);
+function waterfallRail(run) {
+  if (!run.steps.length) {
+    timeline.append(empty("No steps were recorded."));
+    return;
+  }
   const total = Math.max(1, run.duration_ms);
   run.steps.forEach((step, position) => {
     const elapsed = step.started_at_ms - run.start_ms;
     const tone = stepTone(step);
-    const state = tone === "fault" ? " · Fault injected" : tone === "error" ? " · Error" : "";
-    const button = makeStepButton("", position, "waterfall-row");
-    const bar = el("span", `bar ${step.kind} ${tone}`);
+    const button = makeStepButton(position, `rail-row ${tone}`.trim());
+    const bar = el("span", `mini-bar ${step.kind} ${tone}`.trim());
     bar.style.setProperty("--start", `${elapsed / total * 100}%`);
-    bar.style.setProperty("--width", `${step.duration_ms / total * 100}%`);
-    button.title = `+${time(elapsed)} · ${time(step.duration_ms)}`;
-    button.append(
-      el("span", "step-label", el("span", "step-number", `#${step.step_index}`),
-        el("span", "step-copy", el("strong", "", label(step)), el("small", tone, kindName(step) + state))),
-      el("span", "track", bar),
-      el("span", "elapsed", time(step.duration_ms)),
-    );
-    chart.append(button);
-  });
-  timeline.append(run.steps.length ? chart : empty("No steps were recorded."));
-}
+    bar.style.setProperty("--width", `${Math.max(1.5, step.duration_ms / total * 100)}%`);
+    const meta = [
+      step.model ?? kindName(step),
+      step.status_code == null ? null : `HTTP ${step.status_code}`,
+      tokenCount(step) ? `${number(tokenCount(step))} tok` : null,
+    ].filter(Boolean).join(" · ");
 
-function compareCell(step) {
-  if (!step) return el("td", "muted", "—");
-  const summary = [
-    step.model ?? kindName(step),
-    step.status_code == null ? null : `HTTP ${step.status_code}`,
-    failed(step) && step.status_code == null ? "Error" : null,
-    time(step.duration_ms),
-    tokenCount(step) ? `${number(tokenCount(step))} tokens` : null,
-  ].filter(Boolean).join(" · ");
-  return el("td", "", el("span", "compare-title", label(step)), el("div", "compare-meta", summary), faultBadge(step));
+    button.append(
+      el("div", "rail-row-top",
+        el("span", "step-num mono", `#${step.step_index}`),
+        el("span", "rail-row-title", label(step)),
+        el("span", "rail-row-time mono", time(step.duration_ms)),
+      ),
+      el("div", "rail-row-meta",
+        el("span", "muted mono", meta),
+        faultBadge(step),
+      ),
+      el("div", "mini-track", bar),
+    );
+    timeline.append(button);
+  });
 }
 
 function comparisonRows({ baseline, candidate, diff }) {
@@ -1201,37 +1032,52 @@ function comparisonRows({ baseline, candidate, diff }) {
   }));
 }
 
-function comparisonTable(rows) {
-  const heading = el("tr", "", ...["Step", "Baseline", "Fork", "Change"].map((title) => {
-    const th = el("th", "", title);
-    th.scope = "col";
-    return th;
-  }));
-  const body = el("tbody", "");
-  rows.forEach((entry, position) => {
-    const button = makeStepButton(`#${entry.index}`, position, "control row-button");
-    button.setAttribute("aria-label", `Inspect step ${entry.index}`);
-    const change = entry.change;
-    const changeLabel = entry.first ? badge("First divergence", "first") : change?.diverged ? badge("Changed") : null;
-    const status = change?.divergence_reason ?? (change?.diverged || entry.first ? "" : "Unchanged");
-    const row = el("tr", `compare-row${entry.first ? " first" : ""}`,
-      el("td", "", button), compareCell(entry.baseline), compareCell(entry.candidate),
-      el("td", "compare-change", changeLabel, el("div", "", status)),
-    );
-    row.addEventListener("click", (event) => {
-      if (event.target !== button) select(position);
-    });
-    body.append(row);
-  });
-  timeline.append(rows.length ? el("table", "compare-table", el("thead", "", heading), body) : empty("No steps were recorded."));
-}
-
-function metadata(entries) {
-  const list = el("dl", "metadata");
-  for (const [key, value] of entries) {
-    if (value != null) list.append(el("dt", "", key), el("dd", "mono", String(value)));
+function comparisonRail(rows) {
+  if (!rows.length) {
+    timeline.append(empty("No steps were recorded."));
+    return;
   }
-  return list;
+  rows.forEach((entry, position) => {
+    const change = entry.change;
+    const cls = `rail-row${entry.first ? " first" : change?.diverged ? " diverged" : ""}`;
+    const button = makeStepButton(position, cls);
+    button.setAttribute("aria-label", `Inspect step ${entry.index}`);
+
+    const primaryStep = entry.candidate ?? entry.baseline;
+    const titleText = primaryStep ? label(primaryStep) : `Step ${entry.index}`;
+    const statusTag = entry.first
+      ? badge("Divergence", "first")
+      : !entry.candidate
+        ? badge("Removed", "error")
+        : !entry.baseline
+          ? badge("Added", "ok")
+          : change?.diverged
+            ? badge("Changed")
+            : el("span", "rail-same", "Same");
+
+    const baseMeta = entry.baseline
+      ? `${entry.baseline.model ?? kindName(entry.baseline)} · ${time(entry.baseline.duration_ms)}`
+      : "—";
+    const forkMeta = entry.candidate
+      ? `${entry.candidate.model ?? kindName(entry.candidate)} · ${time(entry.candidate.duration_ms)}`
+      : "—";
+    const subline = change?.diverged
+      ? `${baseMeta} → ${forkMeta}`
+      : baseMeta;
+
+    button.append(
+      el("div", "rail-row-top",
+        el("span", "step-num mono", `#${entry.index}`),
+        el("span", "rail-row-title", titleText),
+        statusTag,
+      ),
+      el("div", "rail-row-meta",
+        el("span", "muted mono", subline),
+        entry.candidate && faultBadge(entry.candidate),
+      ),
+    );
+    timeline.append(button);
+  });
 }
 
 function details(title, content, open = false, className = "") {
@@ -1248,20 +1094,27 @@ function headers(values) {
   return payload(Object.entries(values).map(([key, value]) => `${key}: ${value}`).join("\n"));
 }
 
+function metadataList(entries) {
+  const list = el("dl", "metadata");
+  for (const [key, value] of entries) {
+    if (value != null) list.append(el("dt", "", key), el("dd", "mono", String(value)));
+  }
+  return list;
+}
+
 function inspectExchange(exchange, position, multiple) {
   const status = exchange.response_status;
-  const title = el("div", "exchange-heading",
-    multiple && el("span", "step-number", `#${position + 1}`),
-    el("code", "", `${exchange.method} ${exchange.path_and_query}`),
+  const heading = el("div", "exchange-heading",
+    multiple && el("span", "step-num mono", `#${position + 1}`),
+    el("code", "exchange-route", `${exchange.method} ${exchange.path_and_query}`),
     badge(`HTTP ${status}`, status >= 400 ? "error" : "ok"),
     exchange.is_sse ? badge("SSE") : null,
+    el("span", "muted mono exchange-dur", time(exchange.duration_ms)),
   );
-  const panel = el("div", "exchange", title,
-    metadata([["Upstream", exchange.upstream_url], ["Exchange duration", time(exchange.duration_ms)], ["Fingerprint", exchange.request_fingerprint]]),
-    details("Request headers", headers(exchange.request_headers)),
-    details("Request body", payload(exchange.request_body)),
-    details("Response headers", headers(exchange.response_headers)),
+  const panel = el("div", "exchange", heading,
+    el("div", "exchange-url mono muted", exchange.upstream_url),
   );
+
   if (exchange.is_sse && exchange.sse_chunks.length) {
     const chunks = el("div", "chunks panel");
     for (const chunk of exchange.sse_chunks) {
@@ -1271,39 +1124,66 @@ function inspectExchange(exchange, position, multiple) {
     const showBody = exchange.sse_chunks.some((chunk) => chunk.data == null);
     if (showBody) chunks.prepend(el("p", "chunk-note", "Chunk text is shown in the reassembled response."));
     panel.append(details(`SSE chunk timeline · ${exchange.sse_chunks.length} chunks`, chunks, true));
-    panel.append(details("Response body · reassembled SSE", payload(exchange.response_body), showBody));
+    panel.append(details("Reassembled SSE body", payload(exchange.response_body), showBody));
   } else {
-    panel.append(details("Response body", payload(exchange.response_body), status >= 400));
+    panel.append(details("Response body", payload(exchange.response_body), true));
   }
+
+  panel.append(
+    details("Request body", payload(exchange.request_body), false),
+    details("Headers & fingerprint", el("div", "headers-stack",
+      el("h4", "", "Request headers"),
+      headers(exchange.request_headers),
+      el("h4", "", "Response headers"),
+      headers(exchange.response_headers),
+      el("div", "fp-line mono muted", `sha256: ${exchange.request_fingerprint}`),
+    ), false),
+  );
   return panel;
 }
 
 function inspectStep(step, run, paneTitle) {
   const pane = el("div", "inspect-pane");
-  if (paneTitle) pane.append(el("h3", "pane-heading", paneTitle));
+  if (paneTitle) pane.append(el("div", "pane-eyebrow", paneTitle));
   if (!step) {
     pane.append(empty("No step at this index."));
     return pane;
   }
+
   const status = step.status_code == null ? null : badge(`HTTP ${step.status_code}`, failed(step) ? "error" : "ok");
-  const date = new Date(step.started_at_ms);
+  const totalTok = tokenCount(step);
+  const quickStats = [
+    kindName(step),
+    step.model,
+    time(step.duration_ms),
+    `+${time(step.started_at_ms - run.start_ms)}`,
+    totalTok ? `${number(totalTok)} tok (${number(step.usage.input_tokens)} in / ${number(step.usage.output_tokens)} out${step.usage.cached_input_tokens ? ` / ${number(step.usage.cached_input_tokens)} cached` : ""})` : null,
+  ].filter(Boolean).join(" · ");
+
   pane.append(
-    el("div", "inspect-title", el(paneTitle ? "h4" : "h3", "", label(step)), status, faultBadge(step)),
-    metadata([
-      ["Kind", kindName(step)], ["Started", Number.isNaN(date.getTime()) ? step.started_at_ms : date.toISOString()],
-      ["Offset", `+${time(step.started_at_ms - run.start_ms)}`], ["Duration", time(step.duration_ms)],
-      ["Provider", step.provider], ["Model", step.model], ["Result", failed(step) ? "Error recorded" : "OK"],
-      ["Tokens", `${number(step.usage.input_tokens)} in · ${number(step.usage.output_tokens)} out · ${number(step.usage.cached_input_tokens)} cached`],
-      ["Pre snapshot", step.pre_snapshot_id], ["Post snapshot", step.post_snapshot_id],
-      ["Fingerprint", step.request_fingerprint],
-    ]),
+    el("div", "inspect-title", el("h3", "", label(step)), status, faultBadge(step)),
+    el("div", "quick-stats mono", quickStats),
   );
+
   if (step.error_message) pane.append(el("p", "error-text", step.error_message));
+
+  const date = new Date(step.started_at_ms);
+  pane.append(details("Step metadata", metadataList([
+    ["Started", Number.isNaN(date.getTime()) ? step.started_at_ms : date.toISOString()],
+    ["Provider", step.provider],
+    ["Result", failed(step) ? "Error recorded" : "OK"],
+    ["Pre snapshot", step.pre_snapshot_id],
+    ["Post snapshot", step.post_snapshot_id],
+    ["Fingerprint", step.request_fingerprint],
+  ]), false, "meta-details"));
+
   const exchanges = run.exchanges[step.step_index] ?? [];
-  pane.append(el("h4", "", "HTTP exchanges"));
-  if (!exchanges.length) pane.append(empty("No HTTP exchange recorded for this step."));
-  for (const [index, exchange] of exchanges.entries()) {
-    pane.append(inspectExchange(exchange, index, exchanges.length > 1));
+  if (exchanges.length) {
+    for (const [index, exchange] of exchanges.entries()) {
+      pane.append(inspectExchange(exchange, index, exchanges.length > 1));
+    }
+  } else {
+    pane.append(empty("No HTTP exchange recorded for this step."));
   }
   return pane;
 }
@@ -1315,35 +1195,37 @@ function fileList(title, files) {
   for (const [index, file] of files.entries()) {
     const kind = file.kind[0].toUpperCase() + file.kind.slice(1);
     const tone = file.kind === "added" ? "ok" : file.kind === "deleted" ? "error" : "";
-    const title = el("span", "", badge(kind, tone), el("code", "file-path", file.rel_path));
+    const heading = el("span", "", badge(kind, tone), el("code", "file-path", file.rel_path));
     let body;
     if (file.unified_diff) {
       body = el("pre", "diff-code");
       let inHunk = false;
       for (const line of file.unified_diff.replace(/\r?\n$/, "").split(/\r?\n/)) {
-        let tone = "";
+        let lineTone = "";
         if (line.startsWith("@@")) {
-          tone = "diff-hunk";
+          lineTone = "diff-hunk";
           inHunk = true;
         } else if (!inHunk && /^(diff |index |--- |\+\+\+ )/.test(line)) {
-          tone = "diff-header";
+          lineTone = "diff-header";
         } else if (line.startsWith("+")) {
-          tone = "diff-add";
+          lineTone = "diff-add";
         } else if (line.startsWith("-")) {
-          tone = "diff-delete";
+          lineTone = "diff-delete";
         }
-        body.append(el("span", `diff-line ${tone}`, line));
+        body.append(el("span", `diff-line ${lineTone}`.trim(), line));
       }
     } else {
       body = empty(file.is_binary ? "Binary file" : "No textual diff recorded.");
     }
-    group.append(details(title, body, index === 0, "file"));
+    group.append(details(heading, body, index === 0, "file"));
   }
   return group;
 }
 
 function renderFiles() {
   const target = byId("workspace-files");
+  const fileTotal = comparison ? report.diff.workspace_diffs.length : report.files.length;
+  byId("files-count").textContent = String(fileTotal);
   if (comparison) {
     target.append(
       fileList("Baseline → fork", report.diff.workspace_diffs),
@@ -1354,28 +1236,37 @@ function renderFiles() {
   }
 }
 
+function setActiveTab(mode) {
+  const showFiles = mode === "files";
+  tabInspector.setAttribute("aria-selected", String(!showFiles));
+  tabFiles.setAttribute("aria-selected", String(showFiles));
+  panelInspector.hidden = showFiles;
+  panelFiles.hidden = !showFiles;
+}
+
+tabInspector.addEventListener("click", () => setActiveTab("inspector"));
+tabFiles.addEventListener("click", () => setActiveTab("files"));
+
 const rows = comparison ? comparisonRows(report) : report.steps;
 function select(position, reveal = false) {
   if (position < 0 || position >= rows.length) return;
   const oldButton = stepButtons[selected];
-  if (oldButton) {
-    oldButton.setAttribute("aria-pressed", "false");
-    oldButton.closest("tr")?.classList.remove("selected");
-  }
+  if (oldButton) oldButton.setAttribute("aria-pressed", "false");
   selected = position;
   const button = stepButtons[position];
   button.setAttribute("aria-pressed", "true");
-  button.closest("tr")?.classList.add("selected");
   if (reveal) {
-    const target = button.closest("tr") ?? button;
-    target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    button.scrollIntoView({ block: "nearest", inline: "nearest" });
     if (document.activeElement === oldButton) button.focus({ preventScroll: true });
   }
   prev.disabled = position === 0;
   next.disabled = position === rows.length - 1;
-  byId("position").textContent = `${position + 1} / ${rows.length}`;
+  byId("position").textContent = `${position + 1}/${rows.length}`;
   const row = rows[position];
   byId("selected-index").textContent = `Step ${comparison ? row.index : row.step_index}`;
+  byId("selected-reason").textContent = comparison
+    ? (row.change?.divergence_reason ?? (row.change?.diverged ? "Diverged" : "Identical prefix"))
+    : kindName(row);
   inspector.replaceChildren(comparison
     ? el("div", "inspector-body", inspectStep(row.baseline, report.baseline, "Baseline"), inspectStep(row.candidate, report.candidate, "Fork"))
     : inspectStep(row, report, null));
@@ -1384,7 +1275,7 @@ function select(position, reveal = false) {
 const theme = byId("theme-toggle");
 function setTheme(value) {
   document.documentElement.dataset.theme = value;
-  theme.textContent = value === "light" ? "Dark theme" : "Light theme";
+  theme.textContent = value === "light" ? "Dark" : "Light";
 }
 let savedTheme;
 try { savedTheme = localStorage.getItem("agent-replay-theme"); } catch {}
@@ -1401,21 +1292,23 @@ document.addEventListener("keydown", (event) => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey
     || event.target.closest?.("input, textarea, select, [contenteditable]")) return;
   const key = event.key.toLowerCase();
+  if (key === "1") { setActiveTab("inspector"); return; }
+  if (key === "2") { setActiveTab("files"); return; }
   const movement = key === "j" || key === "arrowdown" ? 1 : key === "k" || key === "arrowup" ? -1 : 0;
   if (movement && rows.length) {
     event.preventDefault();
+    setActiveTab("inspector");
     select(selected + movement, true);
   }
 });
 
 if (comparison) {
-  document.querySelector(".workbench").classList.add("comparison");
   byId("steps-title").textContent = "Step comparison";
   diffSummary(report);
-  comparisonTable(rows);
+  comparisonRail(rows);
 } else {
   runSummary(report);
-  waterfall(report);
+  waterfallRail(report);
 }
 if (rows.length) {
   const first = comparison ? rows.findIndex((row) => row.first) : -1;
