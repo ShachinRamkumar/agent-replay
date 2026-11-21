@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title><!-- INLINE --></title>
+  <style><!-- INLINE --></style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span>agent-replay</div>
+      <button class="control" id="theme-toggle" type="button">Switch theme</button>
+    </div>
+  </header>
+  <main class="frame">
+    <section id="summary" class="summary" aria-labelledby="page-title">
+      <h1 id="page-title"></h1>
+      <div id="run-details"></div>
+      <div id="metrics" class="metrics"></div>
+    </section>
+    <section class="workbench" aria-label="Trajectory workspace">
+      <section class="navigator" aria-labelledby="steps-title">
+        <header class="section-heading">
+          <h2 id="steps-title">Timing waterfall</h2>
+          <div class="navigation-controls">
+            <button class="control" id="step-prev" type="button" aria-label="Previous step">↑</button>
+            <button class="control" id="step-next" type="button" aria-label="Next step">↓</button>
+          </div>
+        </header>
+        <div id="timeline"></div>
+        <div class="navigator-footer"><span id="position"></span><span><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> to move</span></div>
+      </section>
+      <section class="inspector" aria-labelledby="inspector-title">
+        <header class="section-heading"><h2 id="inspector-title">Step inspector</h2><span id="selected-index" class="mono muted" aria-live="polite"></span></header>
+        <div id="inspector"></div>
+      </section>
+    </section>
+    <section class="workspace" aria-labelledby="workspace-title">
+      <header class="section-heading"><h2 id="workspace-title">Workspace file diffs</h2></header>
+      <div id="workspace-files"></div>
+    </section>
+    <noscript><p>Enable JavaScript to inspect the recorded trajectory.</p></noscript>
+  </main>
+  <script id="report-data" type="application/json"><!-- INLINE --></script>
+  <script><!-- INLINE --></script>
+</body>
+</html>
