@@ -24,4 +24,3 @@
 
 - **Redaction:** Never persist raw API keys, bearer tokens, or cookies in `.areplay` bundles or HTML/OTel exports.
 - **Honest Determinism Scope:** `agent-replay` seals the *agent-visible HTTP/LLM and workspace-snapshot contract* (not kernel-level `rr` syscall replay for arbitrary nondeterministic shell commands).
-- **Git Hygiene:** Zero AI attribution or `Co-Authored-By` trailers anywhere in commits, code, or docs.
